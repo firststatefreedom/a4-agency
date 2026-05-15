@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4 — Real Estate Ecosystem</title>
+  <meta name="description" content="A4 builds AI-powered tools for real estate agents and agencies. Onyx CRM, FSBO marketplace, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #07070a;
+      color: #e8e6e3;
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
+    .logo span { color: #c8a45c; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { color: #888; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #e8e6e3; }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px; text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,164,92,0.06) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 2px; color: #c8a45c; border: 1px solid rgba(200,164,92,0.2);
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 72px); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px;
+    }
+    .hero h1 span { background: linear-gradient(135deg, #e8d08a, #c8a45c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p {
+      font-size: 18px; color: #888; max-width: 600px; margin: 0 auto 40px;
+    }
+
+    /* Products */
+    .products { padding: 80px 0; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .section-header p { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .product-card {
+      background: #0d0d12; border: 1px solid rgba(255,255,255,0.04); border-radius: 16px;
+      padding: 32px; transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .product-card:hover { border-color: rgba(200,164,92,0.15); transform: translateY(-2px); }
+    .product-card .icon { font-size: 32px; margin-bottom: 16px; }
+    .product-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .product-card p { font-size: 14px; color: #888; line-height: 1.7; }
+    .product-card .tag {
+      display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; padding: 3px 10px; border-radius: 100px; margin-top: 16px;
+    }
+    .tag-live { background: rgba(45,139,87,0.15); color: #4ade80; }
+    .tag-soon { background: rgba(200,164,92,0.12); color: #c8a45c; }
+
+    /* Ecosystem */
+    .ecosystem {
+      padding: 80px 0; text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, rgba(200,164,92,0.04) 0%, transparent 60%);
+    }
+    .domain-list { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+    .domain-item { text-align: center; }
+    .domain-name { font-family: 'DM Serif Display', serif; font-size: 22px; color: #c8a45c; margin-bottom: 4px; }
+    .domain-desc { font-size: 13px; color: #666; }
+
+    /* Contact */
+    .contact {
+      padding: 80px 0; text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .contact h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .contact p { color: #888; font-size: 15px; max-width: 400px; margin: 0 auto 32px; }
+    .contact a {
+      display: inline-block; padding: 12px 32px; border-radius: 100px;
+      background: linear-gradient(135deg, #c8a45c, #8a7030); color: #07070a;
+      font-weight: 600; font-size: 14px; text-decoration: none; transition: opacity 0.2s;
+    }
+    .contact a:hover { opacity: 0.9; }
+
+    /* Footer */
+    footer {
+      padding: 32px 24px; text-align: center; font-size: 13px; color: #444;
+      border-top: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Vercel Deploy Banner */
+    .deploy-banner {
+      background: rgba(200,164,92,0.08); border: 1px solid rgba(200,164,92,0.15);
+      border-radius: 12px; padding: 20px 24px; margin: 40px auto; max-width: 600px; text-align: center;
+      font-size: 13px; color: #c8a45c; display: none;
+    }
+
+    @media (max-width: 640px) {
+      nav { flex-direction: column; gap: 12px; }
+      .nav-links { gap: 20px; }
+      .hero { padding: 60px 0 40px; }
+      .products { padding: 40px 0; }
+      .product-grid { grid-template-columns: 1fr; }
+      .domain-list { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">A4<span>.</span></div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">AI-Powered Real Estate Ecosystem</div>
+      <h1>Built for agents.<br><span>Powered by AI.</span></h1>
+      <p>A4 builds the tools real estate professionals actually need — lead generation, client management, content creation, and marketplace intelligence. No bloat. No fluff.</p>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header">
+        <h2>The ecosystem</h2>
+        <p>Every tool in the stack works together. One login, one pipeline, one standard.</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="icon">📊</div>
+          <h3>Onyx CRM</h3>
+          <p>Complete agent dashboard with lead pipeline, transaction management, AI chat, market reports, social content calendar, and client portal. Multi-tenant from day one.</p>
+          <span class="tag tag-live">Live</span>
+        </div>
+        <div class="product-card">
+          <div class="icon">🏡</div>
+          <h3>FSBO Lead Engine</h3>
+          <p>Multi-source FSBO scraper pulling 50+ leads daily from Realtor.com, Craigslist, and public records. Deduped, enriched, and ready to pipeline. Powers both agent leads and the consumer marketplace.</p>
+          <span class="tag tag-live">Live</span>
+        </div>
+        <div class="product-card">
+          <div class="icon">🎨</div>
+          <h3>ezstage.ai</h3>
+          <p>Consumer-facing FSBO listing portal. Sellers stage and list their own properties with AI-assisted presentation. Low barrier, high-quality listings, direct-to-agent routing.</p>
+          <span class="tag tag-soon">Coming Soon</span>
+        </div>
+        <div class="product-card">
+          <div class="icon">💎</div>
+          <h3>elitestage.ai</h3>
+          <p>Premium agent tier for luxury markets. Full-service presentation, white-glove listing management, priority pipeline placement, and dedicated support.</p>
+          <span class="tag tag-soon">Coming Soon</span>
+        </div>
+        <div class="product-card">
+          <div class="icon">🤖</div>
+          <h3>AI Content Pipeline</h3>
+          <p>Market reports, social posts, property descriptions, and video walkthroughs generated locally on RTX 4090. Zero API costs. Full agent review before anything goes live.</p>
+          <span class="tag tag-live">Live</span>
+        </div>
+        <div class="product-card">
+          <div class="icon">🔗</div>
+          <h3>Agent Websites</h3>
+          <p>Luxury agent sites with 5 theme presets, AI content, city guide pages, featured listings, and SEO optimization. Deployed through Onyx — no separate hosting needed.</p>
+          <span class="tag tag-live">Live</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ecosystem" id="ecosystem">
+    <div class="container">
+      <div class="section-header">
+        <h2>One brand, three faces</h2>
+        <p>Each domain serves a specific audience. The same engine powers all of them.</p>
+      </div>
+      <div class="domain-list">
+        <div class="domain-item">
+          <div class="domain-name">a4.agency</div>
+          <div class="domain-desc">The company — AI real estate ecosystem</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-name">ezstage.ai</div>
+          <div class="domain-desc">FSBO seller portal</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-name">elitestage.ai</div>
+          <div class="domain-desc">Premium agent tier</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Let's build</h2>
+      <p>Agents, agencies, and partners — reach out and we'll show you what the ecosystem can do.</p>
+      <a href="mailto:anthony@a4.agency">anthony@a4.agency</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 A4. All rights reserved.
+  </footer>
+</body>
+</html>
